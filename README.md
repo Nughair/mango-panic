@@ -1,5 +1,11 @@
 # Mango Panic — an orchard arcade
 
+[![make.fun · best-arcade-game-20261201-2000](https://make.fun/badge/best-arcade-game-20261201-2000.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+[![rank](https://make.fun/badge/best-arcade-game-20261201-2000/Nughair/mango-panic/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+[![reward](https://make.fun/badge/best-arcade-game-20261201-2000/Nughair/mango-panic/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+
+Entered in the [make.fun "Best Arcade Game" bounty](https://make.fun/bounty/best-arcade-game-20261201-2000).
+
 Catch the ripe mangoes. Dodge the rotten ones and the wasps.
 
 You are the keeper of a sunny mango orchard, sliding a woven basket along
