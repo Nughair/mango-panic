@@ -43,6 +43,46 @@ function settle(game, wave, caughtThisWave, score, lives, combo) {
   game.frozen = true;
 }
 
+// The staged frame should read as a busy orchard, not an empty sky: after
+// the scripted play, scatter fresh fruit at staged heights so the middle
+// of the frame is full of falling things.
+function scatter(game, counts) {
+  const rng = game.world.rng;
+  const fall = game.world.fallSpeed;
+  const add = (kind, n, yMin, yMax) => {
+    for (let i = 0; i < n; i++) {
+      // Keep scattered fruit out of the HUD zones: wave (top left), score
+      // (top centre) and lives (top right) must stay readable.
+      let x = rng.range(60, CONFIG.width - 60);
+      let y = rng.range(yMin, yMax);
+      const inHud = (px, py) =>
+        (px < 210 && py < 260) ||
+        (px > 400 && px < 560 && py < 235) ||
+        (px > 1010 && py < 250);
+      if (inHud(x, y)) x = 240 + ((x + 300) % 720);
+      const base = {
+        x,
+        y,
+        vy: fall * rng.range(0.85, 1.25),
+        vx: 0,
+        rot: rng.range(0, Math.PI * 2),
+        rotV: rng.range(-1.5, 1.5),
+        sway: rng.range(0, Math.PI * 2),
+        swaySpeed: rng.range(1, 2.5),
+      };
+      if (kind === 'golden') game.world.entities.push({ ...base, kind, r: 17, vy: base.vy * 1.45 });
+      else if (kind === 'wasp') game.world.entities.push({ ...base, kind, r: 16, vy: fall * 0.62 });
+      else if (kind === 'power') game.world.entities.push({ ...base, kind, sub: rng.pick(['wide', 'magnet', 'slow']), r: 18 });
+      else game.world.entities.push({ ...base, kind, r: 20 });
+    }
+  };
+  add('mango', counts.mango ?? 0, 150, 520);
+  add('golden', counts.golden ?? 0, 150, 420);
+  add('rotten', counts.rotten ?? 0, 150, 480);
+  add('wasp', counts.wasp ?? 0, 180, 460);
+  add('power', counts.power ?? 0, 150, 400);
+}
+
 export function stageShot(game, name, seed) {
   if (name === 'start') {
     game.phase = 'title';
@@ -60,6 +100,7 @@ export function stageShot(game, name, seed) {
     game.world = new World(seed);
     game.world.wave = 3;
     stepWorld(game, 300); // five seconds of orchard chaos
+    scatter(game, { mango: 9, golden: 1, rotten: 2, wasp: 1 });
     settle(game, 3, 7, 1240, 3, 6);
     game.render();
     return;
@@ -80,6 +121,7 @@ export function stageShot(game, name, seed) {
       kind: 'golden', x: game.world.basket.x - 60, y: 240, vy: 320, vx: 0,
       r: 17, rot: 0.4, rotV: 1, sway: 0, swaySpeed: 1,
     });
+    scatter(game, { mango: 12, golden: 2, rotten: 3, wasp: 2, power: 1 });
     settle(game, 7, 11, 3890, 2, 11);
     game.render();
     return;
@@ -91,6 +133,8 @@ export function stageShot(game, name, seed) {
     for (let i = 0; i < 5; i++) game.world.spawnOne();
     stepWorld(game, 40);
     game.world.wave = 6;
+    game.world.quota = game.world.quotaForWave(6);
+    game.world.caughtThisWave = 0;
     game.score = 4860;
     game.best = 4860;
     game.lives = 0;

@@ -185,6 +185,9 @@ export class MangoPanic {
 
   draw() {
     this.ctx.clearRect(0, 0, CONFIG.width, CONFIG.height);
+    // Round joins keep stroked display type (GAME OVER, MANGO) spike-free.
+    this.ctx.lineJoin = 'round';
+    this.ctx.lineCap = 'round';
     drawGame(this.ctx, {
       world: this.world,
       particles: this.particles,

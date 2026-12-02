@@ -181,16 +181,16 @@ function drawOrchard(ctx, world) {
   sky.addColorStop(1, PALETTE.skyBottom);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, width, height);
-  // Low sun.
-  const sun = ctx.createRadialGradient(815, 105, 8, 815, 105, 90);
+  // Low sun, below the canopy line so it stays visible.
+  const sun = ctx.createRadialGradient(845, 185, 8, 845, 185, 90);
   sun.addColorStop(0, 'rgba(255, 244, 214, 0.95)');
   sun.addColorStop(0.4, 'rgba(255, 213, 128, 0.55)');
   sun.addColorStop(1, 'rgba(255, 213, 128, 0)');
   ctx.fillStyle = sun;
-  ctx.fillRect(700, 0, 260, 220);
+  ctx.fillRect(730, 80, 260, 220);
   ctx.fillStyle = '#fff8e1';
   ctx.beginPath();
-  ctx.arc(815, 105, 34, 0, Math.PI * 2);
+  ctx.arc(845, 185, 32, 0, Math.PI * 2);
   ctx.fill();
   for (const cloud of world.clouds) drawCloud(ctx, cloud.x, cloud.y, cloud.scale);
   // Birds.
@@ -406,8 +406,9 @@ export function drawTitle(ctx, best, time) {
   ctx.strokeText('PANIC', width / 2, 384);
   ctx.fillText('PANIC', width / 2, 384);
   ctx.font = '800 24px system-ui, sans-serif';
-  ctx.fillStyle = '#fff';
-  ctx.lineWidth = 5;
+  ctx.fillStyle = PALETTE.hudCream;
+  ctx.strokeStyle = PALETTE.hudInk;
+  ctx.lineWidth = 4;
   ctx.strokeText('an orchard arcade', width / 2, 424);
   ctx.fillText('an orchard arcade', width / 2, 424);
   ctx.font = '700 20px system-ui, sans-serif';
