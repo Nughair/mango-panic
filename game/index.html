@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango Panic — an orchard arcade</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #3e2723;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #game {
+    width: min(100vw, 133.33vh);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    display: block;
+    cursor: pointer;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="960" height="720"></canvas>
+<script type="module">
+  import { MangoPanic } from './src/main.js';
+  import { stageShot } from './src/shots.js';
+
+  const params = new URLSearchParams(window.location.search);
+  const seed = Number(params.get('seed') || 1);
+  const game = new MangoPanic(document.getElementById('game'), seed);
+  const shot = params.get('shot');
+  if (shot) {
+    stageShot(game, shot, seed);
+  } else {
+    game.run();
+  }
+</script>
+</body>
+</html>
